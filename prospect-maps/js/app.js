@@ -12,16 +12,16 @@ const App = (() => {
     const { SUPABASE_URL, SUPABASE_ANON_KEY } = window.ENV || {};
 
     if (!SUPABASE_URL || SUPABASE_URL.includes('COLE_SUA')) {
-      document.getElementById('loading').innerHTML =
-        `<strong style="color:#f55b5b">⚠ Configure as credenciais do Supabase em index.html (window.ENV)</strong>`;
+      document.getElementById('login-error').textContent =
+        '⚠ Configure as credenciais do Supabase em index.html (window.ENV)';
       return;
     }
 
     try {
       _db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      await reload();
+      await Auth.start();
     } catch (err) {
-      document.getElementById('loading').textContent = 'Erro ao conectar: ' + err.message;
+      document.getElementById('login-error').textContent = 'Erro ao conectar: ' + err.message;
     }
   }
 

@@ -182,3 +182,14 @@ body { font-family: var(--sans); background: var(--bg); color: var(--text); font
   .btn { padding: 7px 12px; font-size: 12px; }
   .bulk-bar { flex-wrap: wrap; border-radius: var(--radius-lg); bottom: 16px; padding: 12px 16px; }
 }
+
+/* LOGIN */
+.login-screen { display: none; }
+body.logged-out > *:not(.login-screen) { display: none !important; }
+body.logged-out .login-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+.login-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 16px; padding: 28px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.login-card .form-input { font-size: 16px; }
+.login-card .btn { justify-content: center; padding: 11px 16px; font-size: 14px; }
+.login-card .btn:disabled { opacity: 0.6; cursor: default; }
+.login-error { color: var(--red); font-size: 13px; }
+.login-error:empty { display: none; }

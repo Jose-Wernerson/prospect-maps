@@ -6,39 +6,18 @@ CRM de leads do Google Maps — HTML/CSS/JS puro + Supabase + Vercel.
 
 ## Setup
 
-### 1. Supabase — cria a tabela `leads`
+### 1. Supabase — banco e acesso
 
-Cole no SQL Editor do Supabase:
+1. Rode `supabase/schema.sql` no SQL Editor.
+2. Crie o usuário em **Authentication → Users → Add user** (e-mail e senha, com "Auto Confirm User").
+3. Autorize esse usuário no CRM:
 
 ```sql
-create table leads (
-  id           uuid primary key default gen_random_uuid(),
-  nome         text not null,
-  nicho        text,
-  tel          text,
-  "end"        text,
-  cidade       text,
-  gmaps        text,
-  site         text default 'Não',
-  "siteUrl"    text,
-  social       text,
-  dono         text,
-  concorrentes text,
-  status       text default 'Não contatado',
-  data1        text,
-  "dataFU"     text,
-  obs          text,
-  "varExtra"   text,
-  created_at   timestamptz default now()
-);
-
--- Habilita RLS (opcional mas recomendado)
-alter table leads enable row level security;
-
--- Política pública de leitura/escrita (sem auth)
-create policy "public access" on leads
-  for all using (true) with check (true);
+insert into public.crm_members (user_id)
+select id from auth.users where email = 'seu@email.com';
 ```
+
+Só quem está em `crm_members` lê ou altera os leads.
 
 ### 2. Configura as credenciais
 
@@ -87,10 +66,12 @@ prospect-maps/
 ├── css/style.css     # Dark theme
 ├── js/
 │   ├── app.js        # Init Supabase + boot
+│   ├── auth.js       # Login / logout
 │   ├── leads.js      # CRUD Supabase
 │   ├── ui.js         # Render tabela, filtros, modais
 │   ├── dashboard.js  # KPI cards
 │   └── templates.js  # Templates WhatsApp por nicho
+├── supabase/schema.sql  # Tabelas + RLS
 ├── vercel.json
 └── .gitignore
 ```
